@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical Power Problem Solver</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}label{display:block;margin:.8rem 0}input{width:100%;padding:.6rem;font-size:1rem}button{padding:.7rem 1.2rem;font-size:1rem;cursor:pointer}#out{background:#eef6ff;padding:1rem;border-radius:8px;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Electrical Power Problem Solver</h1>
+<p>Electrical power is voltage multiplied by current: <strong>P = V × I</strong>. Rearranged, voltage = P ÷ I and current = P ÷ V.</p>
+<label>Voltage, V (V)<input id="v" type="number" step="any" value="12"></label>
+<label>Current, I (A)<input id="i" type="number" step="any" value="3"></label>
+<button onclick="solve()">Solve</button>
+<h2>Worked steps</h2>
+<p id="out">Enter values and choose Solve.</p>
+<h2>Practice questions</h2>
+<ol><li>A lamp uses 230 V and 0.5 A. Find its power.</li><li>A 60 W bulb runs on 12 V. Find the current.</li><li>A heater takes 10 A and uses 2300 W. Find the voltage.</li></ol>
+<details><summary>Answers</summary><p>115 W; 5 A; 230 V.</p></details>
+<script>
+function solve(){
+ const v=parseFloat(document.getElementById('v').value),i=parseFloat(document.getElementById('i').value),out=document.getElementById('out');
+ if(!isFinite(v)||!isFinite(i)){out.textContent='Please enter a voltage and a current.';return;}
+ const p=v*i;
+ out.textContent='P = V × I\nP = '+v+' × '+i+'\nP = '+p+' W.';
+}
+solve();
+</script>
+</body>
+</html>
